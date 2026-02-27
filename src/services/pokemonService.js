@@ -1,7 +1,6 @@
 import * as pokemonRepository from '../repositories/pokemonRepository.js';
 import { config } from '../config/index.js';
 
-
 /**
  * Format Pokemon name for display
  * "mr-mime" → "Mr Mime"
@@ -27,7 +26,6 @@ const formatStatName = (name) => {
   };
   return statNames[name] || formatName(name);
 };
-
 
 /**
  * Transform raw Pokemon data into display-ready format
@@ -79,7 +77,6 @@ const formatPokemonData = (pokemon, species = null) => {
   };
 };
 
-
 export const getPokemonDetails = async (nameOrId) => {
   // Get basic Pokemon data
   const pokemon = await pokemonRepository.getPokemonByNameOrId(nameOrId);
@@ -99,7 +96,6 @@ export const getPokemonDetails = async (nameOrId) => {
   // Format and return
   return formatPokemonData(pokemon, species);
 };
-
 
 export const getAllPokemon = async (page = 1, limit = config.pagination.defaultLimit) => {
   // Calculate offset for pagination
@@ -126,7 +122,6 @@ export const getAllPokemon = async (page = 1, limit = config.pagination.defaultL
     hasPrevPage: page > 1
   };
 };
-
 
 export const searchPokemon = async (query) => {
   // Handle empty query
@@ -160,18 +155,19 @@ export const searchPokemon = async (query) => {
   };
 };
 
-
 export const getPokemonTypes = async () => {
   const types = await pokemonRepository.getPokemonTypes();
 
-  return types
-    // Remove special types
-    .filter((t) => t.name !== 'unknown' && t.name !== 'shadow')
-    // Format for display
-    .map((t) => ({
-      name: t.name,
-      displayName: formatName(t.name)
-    }));
+  return (
+    types
+      // Remove special types
+      .filter((t) => t.name !== 'unknown' && t.name !== 'shadow')
+      // Format for display
+      .map((t) => ({
+        name: t.name,
+        displayName: formatName(t.name)
+      }))
+  );
 };
 
 export const getPokemonByType = async (
@@ -206,5 +202,3 @@ export const getPokemonByType = async (
     hasPrevPage: page > 1
   };
 };
-
-
