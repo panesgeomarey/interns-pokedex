@@ -38,5 +38,5 @@ router.get('/api/types', pokemonController.apiGetTypes);
 // Get Pokemon by type
 router.get('/api/types/:type', pokemonController.apiGetPokemonByType);
 
-// Export the router once at the end
+// Export the router once at the end//
 export default router; 

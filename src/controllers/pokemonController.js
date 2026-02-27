@@ -180,7 +180,7 @@ export const apiGetTypes = async (req, res) => {
 
 /**
  * API: Get Pokemon by type
- */
+ *///
 export const apiGetPokemonByType = async (req, res) => {
   try {
     const { type } = req.params;
