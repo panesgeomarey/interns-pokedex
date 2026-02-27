@@ -114,6 +114,7 @@ export const getPokemonByType = async (req, res) => {
   }
 };
 
+
 // ============================================
 // API CONTROLLERS (Return JSON)
 // ============================================
@@ -180,7 +181,7 @@ export const apiGetTypes = async (req, res) => {
 
 /**
  * API: Get Pokemon by type
- *///
+ */
 export const apiGetPokemonByType = async (req, res) => {
   try {
     const { type } = req.params;
@@ -198,4 +199,5 @@ export const apiGetPokemonByType = async (req, res) => {
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
-}
+};
+
